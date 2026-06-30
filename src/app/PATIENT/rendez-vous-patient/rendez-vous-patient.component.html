@@ -1,0 +1,38 @@
+<div class="table-container">
+    <div class="text-center mb-4">
+      <h1 class="display-5 fw-bold text-primary">Liste des Rendez-vous</h1>
+      <p class="text-muted">Gestion des rendez-vous</p>
+    </div>
+  
+    <table class="table">
+      <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Patient</th>
+        <th scope="col">Date et Heure</th>
+        <th scope="col">Motif</th>
+        <th scope="col">Statut</th>
+        <th scope="col">consultation&Ordonnance</th>
+      </tr>
+      </thead>
+      <tbody>
+        @for (rv of MesrendezVous; track rv){
+          <tr>
+            <td data-label="id">{{rv.id}}</td>
+            <td data-label="Patient">{{RecupPrnmNomM(rv.medecin)}}</td>
+            <td data-label="dateHeure">{{rv.dateHeure}}</td>
+            <td data-label="Motif">{{rv.motif}}</td>
+            <td data-label="Statut">{{rv.statut}}</td>
+            <td data-label="Consultation">
+              <button class="btn btn-sm btn-outline-primary" (click)="voirDetails(rv.id)">
+                <i class="bi bi-eye"></i> Consulter
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  
+  
+  

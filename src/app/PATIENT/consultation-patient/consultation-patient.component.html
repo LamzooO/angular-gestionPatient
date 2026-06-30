@@ -1,0 +1,38 @@
+<div class="container my-4">
+    <div class="text-center mb-4">
+      <h1 class="display-5 fw-bold text-primary">Consultation</h1>
+      <p class="text-muted">Informations de la consultation</p>
+    </div>
+  
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h3 class="mb-0">Rendez-vous #{{ rendezVous.id }}</h3>
+      </div>
+      <div class="card-body">
+        @if (consultation) {
+        <div class="row">
+          <div class="col-md-6">
+            <h5>Informations de la consultation</h5>
+            <p><strong>Medecin:</strong> {{ consultation.medecin }}</p>
+            <p><strong>Date Consultation :</strong> {{ consultation.dateConsultation }}</p>
+            <p><strong>Compte Rendu :</strong> {{ consultation.compteRendu }}</p>
+            <p><strong>Diagnostic :</strong> {{ consultation.diagnostic }}</p>
+          </div>
+          @if (ordonnance) {
+          <div class="col-md-6">
+            <h5>Informations de l'ordonnance</h5>
+            <p><strong>Medicaments :</strong> {{ ordonnance.medicaments }}</p>
+            <p><strong>Posologie :</strong> {{ ordonnance.posologie }}</p>
+            <p><strong>Duree :</strong> {{ ordonnance.duree }}</p>
+          </div>
+        }@else {
+            <p class="text-muted">Aucune ordonnance associée.</p>
+          }
+    </div>
+  }@else {
+    <p class="text-muted">Aucune consultation enregistrée pour ce rendez-vous.</p>
+  }
+    </div>
+  </div>
+</div>
+  

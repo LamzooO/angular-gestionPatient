@@ -1,0 +1,66 @@
+<div class="container my-4">
+  <div class="text-center mb-4">
+    <h1 class="display-5 fw-bold text-primary">Détails du Rendez-vous</h1>
+    <p class="text-muted">Informations complètes du rendez-vous</p>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Rendez-vous #{{ rendezVous.id }}</h3>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <h5>Informations du Patient</h5>
+          <p><strong>Prenom & Nom :</strong> {{ patient.prenomNom }}</p>
+          <p><strong>Email :</strong> {{ patient.mail }}</p>
+          <p><strong>Téléphone :</strong> {{ patient.telephone }}</p>
+          <p><strong>Numéro de Sécurité Sociale :</strong> {{ patient.numeroSecuriteSociale }}</p>
+          <a (click)="voirDossierMedical(rendezVous.id)" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-folder"></i> Voir Dossier Médical
+          </a>
+        </div>
+        <div class="col-md-6">
+          <h5>Informations du Rendez-vous</h5>
+          <p><strong>Date et Heure :</strong> {{ rendezVous.dateHeure }}</p>
+          <p><strong>Motif :</strong> {{ rendezVous.motif }}</p>
+          <p><strong>Médecin :</strong> {{ medecin.prenom }} {{ medecin.nom }} ({{ medecin.specialite }})</p>
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      <h5>Consultation Associée</h5>
+      @if (consultation) {
+        <div class="card mb-3">
+          <div class="card-body">
+            <p><strong>Date :</strong> {{ consultation.dateConsultation }}</p>
+            <p><strong>Compte Rendu :</strong> {{ consultation.compteRendu }}</p>
+            <p><strong>Diagnostic :</strong> {{ consultation.diagnostic }}</p>
+            @if (ordonnance) {
+              <h6>Ordonnance</h6>
+              <p><strong>Médicaments :</strong> {{ ordonnance.medicaments }}</p>
+              <p><strong>Posologie :</strong> {{ ordonnance.posologie }}</p>
+              <p><strong>Durée :</strong> {{ ordonnance.duree }}</p>
+            } @else {
+              <p class="text-muted">Aucune ordonnance associée.</p>
+            }
+          </div>
+        </div>
+      } @else {
+        <p class="text-muted">Aucune consultation enregistrée pour ce rendez-vous.</p>
+        <button class="btn btn-primary" (click)="DemarreCons(rendezVous.id)">
+          <i class="bi bi-clipboard"></i> Démarrer Consultation
+        </button>
+      }
+    </div>
+    <div class="card-footer text-end">
+      <button class="btn btn-outline-secondary me-2" routerLink="/Medecin/MedecinListRV">
+        <i class="bi bi-arrow-left"></i> Retour
+      </button>
+      <button class="btn btn-outline-danger" (click)="Supprimer(rvId)">
+        <i class="bi bi-trash"></i> Supprimer Rendez-vous
+      </button>
+    </div>
+  </div>
+</div>

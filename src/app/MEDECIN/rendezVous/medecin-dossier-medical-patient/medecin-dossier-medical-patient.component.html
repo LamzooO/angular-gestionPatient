@@ -1,0 +1,84 @@
+<div class="container my-4">
+  <div class="text-center mb-4">
+    <h1 class="display-5 fw-bold text-primary">Dossier Médical</h1>
+    <p class="text-muted">Informations médicales du patient</p>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Dossier Médical de {{ patient.prenomNom }}</h3>
+    </div>
+    <div class="card-body">
+      @if (dossierMedical) {
+        <div class="row">
+          <div class="col-md-6">
+            <h5>Informations du Patient</h5>
+            <p><strong>Nom :</strong> {{ patient.prenomNom }}</p>
+            <p><strong>Date de naissance :</strong> {{ patient.datenaissance }}</p>
+            <p><strong>Sexe :</strong> {{ patient.sexe }}</p>
+            <p><strong>Email :</strong> {{ patient.mail }}</p>
+            <p><strong>Téléphone :</strong> {{ patient.telephone }}</p>
+            <p><strong>Numéro de Sécurité Sociale :</strong> {{ patient.numeroSecuriteSociale }}</p>
+          </div>
+          <div class="col-md-6">
+            <h5>Dossier Médical</h5>
+            <p><strong>Antécédents Médicaux :</strong> {{ dossierMedical.antecedentsMedicaux }}</p>
+            <p><strong>Allergies :</strong> {{ dossierMedical.allergies}}</p>
+            <p><strong>Traitements en cours :</strong> {{ dossierMedical.traitements}}</p>
+            <p><strong>Antécédents Familiaux :</strong> {{ dossierMedical.antecedentsFamiliaux}}</p>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h5>Historique des Consultations</h5>
+        @if (consultations) {
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Médecin</th>
+                <th scope="col">Compte Rendu</th>
+                <th scope="col">Diagnostic</th>
+                <th scope="col">Ordonnance</th>
+              </tr>
+              </thead>
+              <tbody>
+                @for (consultation of consultations; track consultation.id) {
+                  <tr>
+                    <td>{{ consultation.dateConsultation }}</td>
+                    <td>{{ medecin.prenom }} {{ medecin.nom }}</td>
+                    <td>{{ consultation.compteRendu }}</td>
+                    <td>{{ consultation.diagnostic }}</td>
+                    <td>
+                      @if (ordonnance) {
+                        {{ ordonnance.medicaments }} ({{ ordonnance.posologie }})
+                      } @else {
+                        <span class="text-muted">Aucune</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="text-muted">Aucune consultation enregistrée.</p>
+        }
+      } @else {
+        <p class="text-muted">Aucun dossier médical trouvé pour ce patient.</p>
+      }
+    </div>
+    <div class="card-footer text-end">
+      <button class="btn btn-outline-secondary me-2" (click)="DetailRV(rendezVous.id)">
+        <i class="bi bi-arrow-left"></i> Retour
+      </button>
+      @if (dossierMedical) {
+        <button class="btn btn-outline-primary" (click)="ModifDossierMedical(rendezVous.id)">
+          <i class="bi bi-pencil"></i> Modifier Dossier
+        </button>
+      }
+    </div>
+  </div>
+</div>
